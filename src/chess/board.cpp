@@ -38,5 +38,6 @@ void Board::print() const {
     }
     std::cout << std::endl;
   }
+  std::cout << std::endl;
   std::cout << "   a b c d e f g h" << std::endl;  
 }
