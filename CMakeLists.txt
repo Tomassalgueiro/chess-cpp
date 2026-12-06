@@ -10,10 +10,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 target_compile_features(chess-ml PRIVATE cxx_std_20)
 
+target_include_directories(chess-ml PRIVATE src)
+
 set_target_properties(chess-ml PROPERTIES
     CXX_EXTENSIONS OFF
 )
 
 target_sources(chess-ml PRIVATE
     src/main.cpp
+    src/chess/board.cpp
 )
