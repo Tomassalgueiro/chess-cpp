@@ -1,4 +1,3 @@
-#include <iostream>
 #include "chess/board.hpp"
 
 using namespace std;
