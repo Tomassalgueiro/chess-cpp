@@ -1,11 +1,10 @@
 #pragma once
 #include "piece.hpp"
 #include <array>
-#include <string>
 
 class Board {
 private:
-  std::array<std::array<std::string, 8>,8> board;
+  std::array<std::array<Piece, 8>,8> board;
 
 public:
   Board();
