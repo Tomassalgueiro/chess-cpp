@@ -6,6 +6,11 @@ int main(){
   Board board;
 
   board.initialize();
-  board.print();
+
+  //while (1) {
+
+    board.print_board();
+    board.clean_screen();
+  //}
   
 }

@@ -57,7 +57,11 @@ void Board::initialize() {
   board[7][7] = {PieceType::ROOK, PieceColor::BLACK};   board[0][7] = {PieceType::ROOK, PieceColor::WHITE};  
 }
 
-void Board::print() const {
+void Board::move_piece(std::string input) {
+
+}
+
+void Board::print_board() const {
 
   for (size_t i = board.size(); i > 0; i--) {
     std::cout << i << " " << " ";
@@ -68,4 +72,8 @@ void Board::print() const {
   }
   std::cout << std::endl;
   std::cout << "   a b c d e f g h" << std::endl;  
+}
+
+void Board::clean_screen() const {
+  std::cout << "\033[H\033[J";
 }

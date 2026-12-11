@@ -1,6 +1,7 @@
 #pragma once
 #include "piece.hpp"
 #include <array>
+#include <string>
 
 class Board {
 private:
@@ -10,5 +11,8 @@ public:
   Board();
 
   void initialize();
-  void print() const;
+  void move_piece(std::string input);
+  void validate_move();
+  void print_board() const;
+  void clean_screen() const;
 };
