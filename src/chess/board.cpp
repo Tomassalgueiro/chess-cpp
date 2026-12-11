@@ -57,8 +57,10 @@ void Board::initialize() {
   board[7][7] = {PieceType::ROOK, PieceColor::BLACK};   board[0][7] = {PieceType::ROOK, PieceColor::WHITE};  
 }
 
-void Board::move_piece(std::string input) {
-
+// we will simplify the moves as, the user inputs the piece to move and wher to move to
+// TODO: add function to show possible moves
+void Board::move_piece(std::string start_pos, std::string end_pos) {
+ 
 }
 
 void Board::print_board() const {
@@ -71,7 +73,8 @@ void Board::print_board() const {
     std::cout << std::endl;
   }
   std::cout << std::endl;
-  std::cout << "   a b c d e f g h" << std::endl;  
+  std::cout << "   a b c d e f g h" << std::endl;
+
 }
 
 void Board::clean_screen() const {
