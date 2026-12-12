@@ -59,8 +59,17 @@ void Board::initialize() {
 
 // we will simplify the moves as, the user inputs the piece to move and wher to move to
 // TODO: add function to show possible moves
-void Board::move_piece(std::string start_pos, std::string end_pos) {
- 
+void Board::move_piece(std::string& positions) {
+
+	int start_col = positions[0] - 'a';
+	int start_row = positions[1] - '1';
+
+	int end_col = positions[2] - 'a';
+	int end_row = positions[3] - '1';
+
+	board[end_row][end_col] = board[start_row][start_col]; 
+	board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};  
+
 }
 
 void Board::print_board() const {

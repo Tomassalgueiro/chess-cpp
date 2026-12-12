@@ -11,7 +11,7 @@ public:
   Board();
 
   void initialize();
-  void move_piece(std::string start_pos, std::string end_pos);
+  void move_piece(std::string& positions);
   void validate_move();
   void print_board() const;
   void clean_screen() const;
