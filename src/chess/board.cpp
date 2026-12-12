@@ -79,14 +79,10 @@ void Board::clean_screen() const {
   std::cout << "\033[H\033[J";
 }
 
-/*bool Board::valid_move(){
-
-	Piece curr_piece = 
-
-
+bool Board::validate_move(PieceType curr_piece, int start_col, int start_row, int end_col, int end_row){
 
 	return true;
-}*/
+}
 
 // we will simplify the moves as, the user inputs the piece to move and wher to move to
 // TODO: add function to show possible moves
@@ -110,8 +106,12 @@ std::string Board::move_piece(std::string& positions) {
 		return "Can't move empty piece";
 	} 
 
-	board[end_row][end_col] = board[start_row][start_col];
-	board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
+	bool isValid = validate_move(curr_piece.type, start_col, start_row, end_col, end_row);
+
+	if (isValid) {
+		board[end_row][end_col] = board[start_row][start_col];
+		board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
+	}
 
 	return ""; 
 }

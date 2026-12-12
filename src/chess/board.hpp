@@ -13,11 +13,10 @@ public:
   Board();
 
   void initialize();
-  void validate_move();
   void print_board() const;
   void print_custom(std::string text) const;
   void clean_screen() const;
 
-  bool valid_move(std::string& start_pos, std::string& end_pos);
+  bool validate_move(PieceType curr_piece, int start_col, int start_row, int end_col, int end_row);
   std::string move_piece(std::string& positions);
 };
