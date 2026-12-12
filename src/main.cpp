@@ -7,6 +7,8 @@ int main(){
   board.initialize();
   std::string positions, errors = "";
 
+
+  board.clean_screen();
   while (1) {
 
     board.print_board();
