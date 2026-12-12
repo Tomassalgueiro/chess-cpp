@@ -57,21 +57,6 @@ void Board::initialize() {
   board[7][7] = {PieceType::ROOK, PieceColor::BLACK};   board[0][7] = {PieceType::ROOK, PieceColor::WHITE};  
 }
 
-// we will simplify the moves as, the user inputs the piece to move and wher to move to
-// TODO: add function to show possible moves
-void Board::move_piece(std::string& positions) {
-
-	int start_col = positions[0] - 'a';
-	int start_row = positions[1] - '1';
-
-	int end_col = positions[2] - 'a';
-	int end_row = positions[3] - '1';
-
-	board[end_row][end_col] = board[start_row][start_col]; 
-	board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};  
-
-}
-
 void Board::print_board() const {
 
   for (size_t i = board.size(); i > 0; i--) {
@@ -88,4 +73,19 @@ void Board::print_board() const {
 
 void Board::clean_screen() const {
   std::cout << "\033[H\033[J";
+}
+
+// we will simplify the moves as, the user inputs the piece to move and wher to move to
+// TODO: add function to show possible moves
+void Board::move_piece(std::string& positions) {
+
+	int start_col = positions[0] - 'a';
+	int start_row = positions[1] - '1';
+
+	int end_col = positions[2] - 'a';
+	int end_row = positions[3] - '1';
+
+	board[end_row][end_col] = board[start_row][start_col];
+	board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
+
 }
