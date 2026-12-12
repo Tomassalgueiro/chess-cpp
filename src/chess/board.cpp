@@ -67,17 +67,34 @@ void Board::print_board() const {
     std::cout << std::endl;
   }
   std::cout << std::endl;
-  std::cout << "   a b c d e f g h" << std::endl;
+  std::cout << "   a b c d e f g h" << std::endl << std::endl;
 
+}
+
+void Board::print_custom(std::string text) const {
+  std::cout << text << std::endl;
 }
 
 void Board::clean_screen() const {
   std::cout << "\033[H\033[J";
 }
 
+/*bool Board::valid_move(){
+
+	Piece curr_piece = 
+
+
+
+	return true;
+}*/
+
 // we will simplify the moves as, the user inputs the piece to move and wher to move to
 // TODO: add function to show possible moves
-void Board::move_piece(std::string& positions) {
+std::string Board::move_piece(std::string& positions) {
+
+	if (positions.size() < 4 || positions.size() > 6){ 
+		return "Invalid input for move!";
+	}
 
 	int start_col = positions[0] - 'a';
 	int start_row = positions[1] - '1';
@@ -85,7 +102,16 @@ void Board::move_piece(std::string& positions) {
 	int end_col = positions[2] - 'a';
 	int end_row = positions[3] - '1';
 
+	Piece curr_piece = board[start_row][start_col];
+
+	// empty pieces are not pieces, therefore can't move
+	if (curr_piece.type == PieceType::EMPTY) {
+		warning_flag = true;
+		return "Can't move empty piece";
+	} 
+
 	board[end_row][end_col] = board[start_row][start_col];
 	board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
 
+	return ""; 
 }

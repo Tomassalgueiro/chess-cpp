@@ -5,20 +5,22 @@
 int main(){
   Board board;
   board.initialize();
-  std::string positions;
+  std::string positions, errors = "";
 
   while (1) {
 
     board.print_board();
 
+    board.print_custom(errors);
     std::cout << "Please insert the initial position and the final position (or 'quit'): ";
     if (!(std::cin >> positions || positions == "quit")) {
       break;
     }
     std::cout << std::endl;
 
-    board.move_piece(positions);
+    errors = board.move_piece(positions);
     board.clean_screen();
+
 
   }
   
