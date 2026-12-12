@@ -15,7 +15,7 @@ int main(){
 
     board.print_custom(errors);
     std::cout << "Please insert the initial position and the final position (or 'quit'): ";
-    if (!(std::cin >> positions || positions == "quit")) {
+    if (!(std::cin >> positions) || positions == "quit") {
       break;
     }
     std::cout << std::endl;
