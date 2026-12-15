@@ -79,6 +79,37 @@ void Board::clean_screen() const {
   std::cout << "\033[H\033[J";
 }
 
+// verify if the pawn is able to move
+//
+// thoughts -> if pawn is on initial position can move twice, otherwise it cant
+bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
+
+	Piece pawn = board[start_row][start_col];
+
+	// row == 2
+	if (pawn.color == PieceColor::WHITE) {
+		// can move 2 squares up
+		if (start_row == 6 && start_col == end_col) {	
+			Piece final_place = board[end_row][end_col];
+			return start_row - end_col < 3 && start_row - end_col >= 1 && final_place.type == PieceType::EMPTY; 
+		}
+		else {
+
+		}
+	}
+	else if (pawn.color == PieceColor::BLACK){ 
+		// can move 2 squares down 
+		if (start_row == 1) {
+
+		}
+		else {
+
+		}
+	}
+
+
+}
+
 bool Board::validate_move(PieceType curr_piece, int start_col, int start_row, int end_col, int end_row){
 
 	return true;
