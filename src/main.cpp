@@ -1,6 +1,7 @@
 #include "chess/board.hpp"
 #include <iostream>
 #include <string>
+#include <unistd.h>
 
 int main(){
   Board board;
@@ -21,7 +22,9 @@ int main(){
     std::cout << std::endl;
 
     errors = board.move_piece(positions);
+    sleep(3);
     board.clean_screen();
+
 
 
   }

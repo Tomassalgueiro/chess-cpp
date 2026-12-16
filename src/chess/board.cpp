@@ -90,53 +90,62 @@ bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 	// row == 2
 	if (pawn.color == PieceColor::WHITE) {
 		// can move 2 squares up
-		if (start_row == 6 && start_col == end_col) {	
-			return start_row - end_col < 3 && start_row - end_col >= 1 && final_place.type == PieceType::EMPTY; 
+		if (start_row == 1 && start_col == end_col) {	
+			return start_row - end_row > -3 && start_row - end_row <= -1 && final_place.type == PieceType::EMPTY; 
 		}
 		// can only move 1 up
 		else {
-			return start_row - end_col == 1 && final_place.type == PieceType::EMPTY; 
+			return start_row - end_row == -1 && final_place.type == PieceType::EMPTY; 
 		}
 	}
 	else if (pawn.color == PieceColor::BLACK){ 
 		// can move 2 squares down 
-		if (start_row == 1 && start_col == end_col) {
-			return start_row - end_col > -3 && start_row - end_col <= -1 && final_place.type == PieceType::EMPTY; 
+		if (start_row == 6 && start_col == end_col) {
+			return start_row - end_row < 3 && start_row - end_row >= 1 && final_place.type == PieceType::EMPTY; 
 		}
 		else {
-			return start_row - end_col == -1 && final_place.type == PieceType::EMPTY; 
+			return start_row - end_row == 1 && final_place.type == PieceType::EMPTY; 
 		}
 	}
 
 	return false;
 }
 
-bool Board::validate_move(PieceType curr_piece, int start_col, int start_row, int end_col, int end_row){
+bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int end_col, int end_row){
 
 	bool result = false;
 
 	switch (curr_piece.type) {
 	    case PieceType::PAWN:
-	        bool = 
+	        result = move_pawn(start_col, start_row, end_col, end_row); 
+		break;
+
 	    case PieceType::KNIGHT:
-	        return piece.color == PieceColor::WHITE ? 'N' : 'n';
+		result = false;
+		break;
 
 	    case PieceType::BISHOP:
-	        return piece.color == PieceColor::WHITE ? 'B' : 'b';
+		result = false;
+		break;
 
 	    case PieceType::ROOK:
-	        return piece.color == PieceColor::WHITE ? 'R' : 'r';
+		result = false;
+		break;
 
 	    case PieceType::QUEEN:
-	        return piece.color == PieceColor::WHITE ? 'Q' : 'q';
+		result = false;
+		break;
 
 	    case PieceType::KING:
-	        return piece.color == PieceColor::WHITE ? 'K' : 'k';
+		result = false;
+		break;
 
 	    case PieceType::EMPTY:
-	        return '.';
+		result = false;
+		break;
 	}
 
+	std::cout << "result: " << result << std::endl;
 	return result;
 }
 
@@ -162,7 +171,9 @@ std::string Board::move_piece(std::string& positions) {
 		return "Can't move empty piece";
 	} 
 
-	bool isValid = validate_move(curr_piece.type, start_col, start_row, end_col, end_row);
+	std::cout << "validating move" << std::endl;
+	bool isValid = validate_move(curr_piece, start_col, start_row, end_col, end_row);
+	std::cout << "move is " << isValid << std::endl;
 
 	if (isValid) {
 		board[end_row][end_col] = board[start_row][start_col];
