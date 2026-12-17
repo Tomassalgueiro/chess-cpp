@@ -87,27 +87,37 @@ bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 	Piece pawn = board[start_row][start_col];
 	Piece final_place = board[end_row][end_col];
 
+	bool isEmpty = final_place.type == PieceType::EMPTY;	
+
 	// row == 2
-	if (pawn.color == PieceColor::WHITE) {
+	if (pawn.color == PieceColor::WHITE && start_col == end_col) {
 		// can move 2 squares up
-		if (start_row == 1 && start_col == end_col) {	
-			return start_row - end_row > -3 && start_row - end_row <= -1 && final_place.type == PieceType::EMPTY; 
+		if (start_row == 1) {	
+			return start_row - end_row > -3 && start_row - end_row <= -1 && isEmpty ; 
 		}
 		// can only move 1 up
 		else {
-			return start_row - end_row == -1 && final_place.type == PieceType::EMPTY; 
+			return start_row - end_row == -1 && isEmpty; 
 		}
 	}
-	else if (pawn.color == PieceColor::BLACK){ 
+	else if (pawn.color == PieceColor::BLACK && start_col == end_col){ 
 		// can move 2 squares down 
-		if (start_row == 6 && start_col == end_col) {
-			return start_row - end_row < 3 && start_row - end_row >= 1 && final_place.type == PieceType::EMPTY; 
+		if (start_row == 6) {
+			return start_row - end_row < 3 && start_row - end_row >= 1 && isEmpty; 
 		}
 		else {
-			return start_row - end_row == 1 && final_place.type == PieceType::EMPTY; 
+			return start_row - end_row == 1 && isEmpty; 
 		}
 	}
+	// piece eating
+	else if (pawn.color == PieceColor::WHITE && start_col - end_col == 1 || start_col - end_col == -1) {
+			return start_row - end_row == -1 && !isEmpty; 
 
+	}
+	else if (pawn.color == PieceColor::BLACK && start_col - end_col == 1 || start_col - end_col == -1) {
+			return start_row - end_row == 1 && !isEmpty; 
+
+	}
 	return false;
 }
 

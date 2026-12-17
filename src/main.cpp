@@ -22,7 +22,7 @@ int main(){
     std::cout << std::endl;
 
     errors = board.move_piece(positions);
-    sleep(3);
+    sleep(1);
     board.clean_screen();
 
 
