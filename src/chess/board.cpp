@@ -179,19 +179,20 @@ bool Board::move_rook(int start_col, int start_row, int end_col, int end_row){
 			}
 		}	
 		//col will be moving
+		std::cout << same_row << "start is" << start_row << "end is" << end_row << std::endl;
 		if (same_row){			
 			// moving right
 			if (start_col < end_col){
-				for (int i = start_col + 1; i <= end_row; i++){
-					if (board[i][start_col].type != PieceType::EMPTY){
+				for (int i = start_col + 1; i <= end_col; i++){
+					if (board[start_row][i].type != PieceType::EMPTY){
 						return false;
 					}
 				}
 				return true;
 			}
 			else {
-				for (int i = start_row - 1; i >= end_row; i--){
-					if (board[i][start_col].type != PieceType::EMPTY){
+				for (int i = start_col - 1; i >= end_col; i--){
+					if (board[start_row][i].type != PieceType::EMPTY){
 						return false;
 					}
 				}
