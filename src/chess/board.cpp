@@ -82,12 +82,14 @@ void Board::clean_screen() const {
 // verify if the pawn is able to move
 //
 // thoughts -> if pawn is on initial position can move twice, otherwise it cant
+// if there is a piece on diagonal it can move there and "eat it"
 bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 
 	Piece pawn = board[start_row][start_col];
 	Piece final_place = board[end_row][end_col];
 
 	bool isEmpty = final_place.type == PieceType::EMPTY;	
+	PieceColor piece_color  = final_place.color;	
 
 	// row == 2
 	if (pawn.color == PieceColor::WHITE && start_col == end_col) {
@@ -111,13 +113,35 @@ bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 	}
 	// piece eating
 	else if (pawn.color == PieceColor::WHITE && start_col - end_col == 1 || start_col - end_col == -1) {
-			return start_row - end_row == -1 && !isEmpty; 
+			return start_row - end_row == -1 && !isEmpty && pawn.color != piece_color; 
 
 	}
 	else if (pawn.color == PieceColor::BLACK && start_col - end_col == 1 || start_col - end_col == -1) {
-			return start_row - end_row == 1 && !isEmpty; 
-
+			return start_row - end_row == 1 && !isEmpty && pawn.color != piece_color; 
 	}
+
+	return false;
+}
+
+// knight can move anywhere as there is no block on where the piece can or cannot go
+// it can be tricky as a knight can't go EVERYWHERE always, otherwise it would just leave the table
+//
+// to make a "common rule" movement is either 2 rows and 1 col or 1 col and 2 rows, we PRAY that places outside the board is handled by the initial movement function
+bool Board::move_knight(int start_col, int start_row, int end_col, int end_row){
+
+	Piece knight = board[start_row][start_col];
+	Piece final_place = board[end_row][end_col];
+
+	// this code is so ahh, but hey it works idc
+	if (start_col - end_col == -1 && start_row - end_row == -2 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == -1 && start_row - end_row == 2 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == 1 && start_row - end_row == -2 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == 1 && start_row - end_row == 2 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == -2 && start_row - end_row == -1 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == -2 && start_row - end_row == 1 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == 2 && start_row - end_row == -1 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == 2 && start_row - end_row == 1 && knight.color != final_place.color){ return true; }
+
 	return false;
 }
 
@@ -131,7 +155,7 @@ bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int en
 		break;
 
 	    case PieceType::KNIGHT:
-		result = false;
+	        result = move_knight(start_col, start_row, end_col, end_row); 
 		break;
 
 	    case PieceType::BISHOP:
