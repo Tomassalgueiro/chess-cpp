@@ -145,6 +145,15 @@ bool Board::move_knight(int start_col, int start_row, int end_col, int end_row){
 	return false;
 }
 
+bool Board::move_rook(int start_col, int start_row, int end_col, int end_row){
+
+	Piece rook = board[start_row][start_col];
+	Piece final_place = board[end_row][end_col];
+
+
+	 
+}
+
 bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int end_col, int end_row){
 
 	bool result = false;
@@ -197,6 +206,10 @@ std::string Board::move_piece(std::string& positions) {
 	int end_col = positions[2] - 'a';
 	int end_row = positions[3] - '1';
 
+	if (start_col > 7 || start_row > 7 || end_col > 7 || end_row > 7) {
+		return "Index out of bounds";
+	}
+
 	Piece curr_piece = board[start_row][start_col];
 
 	// empty pieces are not pieces, therefore can't move
@@ -214,5 +227,5 @@ std::string Board::move_piece(std::string& positions) {
 		board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
 	}
 
-	return ""; 
+	return "Great success"; 
 }
