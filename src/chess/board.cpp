@@ -86,10 +86,10 @@ void Board::clean_screen() const {
 bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 
 	Piece pawn = board[start_row][start_col];
-	Piece final_place = board[end_row][end_col];
+	Piece final_pos = board[end_row][end_col];
 
-	bool isEmpty = final_place.type == PieceType::EMPTY;	
-	PieceColor piece_color  = final_place.color;	
+	bool isEmpty = final_pos.type == PieceType::EMPTY;	
+	PieceColor piece_color  = final_pos.color;	
 
 	// row == 2
 	if (pawn.color == PieceColor::WHITE && start_col == end_col) {
@@ -130,17 +130,17 @@ bool Board::move_pawn(int start_col, int start_row, int end_col, int end_row){
 bool Board::move_knight(int start_col, int start_row, int end_col, int end_row){
 
 	Piece knight = board[start_row][start_col];
-	Piece final_place = board[end_row][end_col];
+	Piece final_pos = board[end_row][end_col];
 
 	// this code is so ahh, but hey it works idc
-	if (start_col - end_col == -1 && start_row - end_row == -2 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == -1 && start_row - end_row == 2 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == 1 && start_row - end_row == -2 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == 1 && start_row - end_row == 2 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == -2 && start_row - end_row == -1 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == -2 && start_row - end_row == 1 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == 2 && start_row - end_row == -1 && knight.color != final_place.color){ return true; }
-	if (start_col - end_col == 2 && start_row - end_row == 1 && knight.color != final_place.color){ return true; }
+	if (start_col - end_col == -1 && start_row - end_row == -2 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == -1 && start_row - end_row == 2 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == 1 && start_row - end_row == -2 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == 1 && start_row - end_row == 2 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == -2 && start_row - end_row == -1 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == -2 && start_row - end_row == 1 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == 2 && start_row - end_row == -1 && knight.color != final_pos.color){ return true;}
+	if (start_col - end_col == 2 && start_row - end_row == 1 && knight.color != final_pos.color){ return true;}
 
 	return false;
 }
@@ -148,10 +148,62 @@ bool Board::move_knight(int start_col, int start_row, int end_col, int end_row){
 bool Board::move_rook(int start_col, int start_row, int end_col, int end_row){
 
 	Piece rook = board[start_row][start_col];
-	Piece final_place = board[end_row][end_col];
+	Piece final_pos = board[end_row][end_col];
+
+	bool same_col = start_col == end_col;
+	bool same_row = start_row == end_row;
+	bool temp = same_col ^ same_row;
+
+	// XOR is really usefull here as it's same col or same row never both never none
+	if (same_col ^ same_row){
+		// row wil be moving
+		if (same_col){			
+			// moving up
+			if (start_row < end_row){
+				for (int i = start_row + 1; i <= end_row; i++){
+					if (board[i][start_col].type != PieceType::EMPTY){
+						return false;
+					}
+				}
+				return true;
+			}
+			// moving up
+			else {
+				for (int i = start_row - 1; i >= end_row; i--){
+					if (board[i][start_col].type != PieceType::EMPTY){
+						return false;
+					}
+				}
+				return true;
+
+			}
+		}	
+		//col will be moving
+		if (same_row){			
+			// moving right
+			if (start_col < end_col){
+				for (int i = start_col + 1; i <= end_row; i++){
+					if (board[i][start_col].type != PieceType::EMPTY){
+						return false;
+					}
+				}
+				return true;
+			}
+			else {
+				for (int i = start_row - 1; i >= end_row; i--){
+					if (board[i][start_col].type != PieceType::EMPTY){
+						return false;
+					}
+				}
+				return true;
+
+			}
+			// moving left 
+		}
+	}
 
 
-	 
+	return false; 
 }
 
 bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int end_col, int end_row){
@@ -172,7 +224,7 @@ bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int en
 		break;
 
 	    case PieceType::ROOK:
-		result = false;
+		result = move_rook(start_col, start_row, end_col, end_row);
 		break;
 
 	    case PieceType::QUEEN:
