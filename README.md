@@ -19,7 +19,7 @@ cmake --build build
 [ ] Validate move for every piece
     [x] Pawn
     [ ] Rook
-    [ ] Knight
+    [x] Knight
     [ ] Bishop
     [ ] Queen
     [ ] King
