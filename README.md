@@ -17,12 +17,14 @@ cmake --build build
 ## Todo
 
 [ ] Validate move for every piece
-    [ ] Pawn
+    [x] Pawn
     [ ] Rook
     [ ] Knight
     [ ] Bishop
     [ ] Queen
     [ ] King
-[ ] Create check
-[ ] Create checkmate
-[ ] Create en passant
+[ ] Validate turn play 
+[ ] Validate pawn promotion 
+[ ] Validate check
+[ ] Validate checkmate
+[ ] Validate en passant
