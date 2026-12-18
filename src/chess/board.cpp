@@ -178,7 +178,6 @@ bool Board::move_rook(int start_col, int start_row, int end_col, int end_row){
 
 			}
 		}	
-
 		//col will be moving
 		if (same_row){			
 			// moving right 
@@ -198,13 +197,14 @@ bool Board::move_rook(int start_col, int start_row, int end_col, int end_row){
 					}
 				}
 				return true;
-
 			}
 		}
 	}
-
-
 	return false; 
+}
+
+bool Board::move_bishop(int start_col, int start_row, int end_col, int end_row){
+
 }
 
 bool Board::validate_move(Piece curr_piece, int start_col, int start_row, int end_col, int end_row){
@@ -278,7 +278,8 @@ std::string Board::move_piece(std::string& positions) {
 	if (isValid) {
 		board[end_row][end_col] = board[start_row][start_col];
 		board[start_row][start_col] = {PieceType::EMPTY, PieceColor::NONE};
+		return "Great success"; 
 	}
 
-	return "Great success"; 
+	return "Invalid move"; 
 }
